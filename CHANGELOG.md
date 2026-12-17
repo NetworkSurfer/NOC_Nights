@@ -3,6 +3,11 @@
 All notable changes to NOC Nights are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-17
+
+### Fixed
+- Browser tab title is now "NOC Nights" (was "NOC Nights v3", a leftover internal name).
+
 ## [1.0.0] - 2026-12-16
 
 First public release.
@@ -15,4 +20,5 @@ First public release.
 - Spaced repetition, Daily Shift, Field Guide for new players.
 - Demo video in `media/`.
 
+[1.0.1]: https://github.com/NetworkSurfer/NOC_Nights/releases/tag/v1.0.1
 [1.0.0]: https://github.com/NetworkSurfer/NOC_Nights/releases/tag/v1.0.0
