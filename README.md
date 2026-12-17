@@ -41,7 +41,8 @@ Promotions are earned: tasks at your level, a recent score, breadth across track
 
 - The CLI is a simulation built for these scenarios. It does not reproduce a full vendor CLI, and not every command exists.
 - Progress is saved in your browser (local storage). Clearing site data resets it.
-- Runs entirely in the browser. No account, no install, no analytics.
+- Runs entirely in the browser. No account, no install.
+- The GitHub Pages site counts visits anonymously with [GoatCounter](https://www.goatcounter.com/): no cookies, no personal data, and nothing from your game progress is sent.
 - The game is still growing. Feedback on what felt real, what felt off and which scenarios you want next is very welcome. Please open an issue.
 
 ## Licence
