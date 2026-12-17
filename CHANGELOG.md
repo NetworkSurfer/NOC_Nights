@@ -3,6 +3,11 @@
 All notable changes to NOC Nights are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.2] - 2026-12-17
+
+### Added
+- Anonymous visit counting with GoatCounter on the GitHub Pages site: no cookies, no personal data, loaded in the background. If it is blocked, the game works exactly as before.
+
 ## [1.1.1] - 2026-12-17
 
 ### Fixed
