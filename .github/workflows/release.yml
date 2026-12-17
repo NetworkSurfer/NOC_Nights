@@ -1,0 +1,30 @@
+# Creates the GitHub Release for the newest version in CHANGELOG.md
+# whenever main changes, if that version has not been released yet.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release the newest CHANGELOG version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ver=$(grep -m1 -oE '^## \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)
+          if [ -z "$ver" ]; then echo "No version found in CHANGELOG.md"; exit 0; fi
+          tag="v$ver"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "$tag is already released"; exit 0; fi
+          awk -v v="$ver" '/^## \[/{ if (p) exit; if (index($0, "## [" v "]") == 1) { p = 1; next } } p' CHANGELOG.md > notes.md
+          echo "Creating $tag at $GITHUB_SHA"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "NOC Nights $tag" --notes-file notes.md
