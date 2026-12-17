@@ -21055,7 +21055,7 @@ document.addEventListener('click',e=>{
     case 'manual':openManual();break;case 'guide':openFieldGuide();break;case 'profile':navTo(()=>go('profile'));break;case 'editMe':go('editme');break;
     case 'equip':equip(b.dataset.id);if(modalOpen()&&!$('.results'))closeModal();break;
     case 'reset':openModal('<h2>Reset the game?</h2><p class="sub">XP, designation, credits, codex, crates, gear, stories and trust will be erased from this browser. You will choose your starting level again.</p><div class="mact"><button class="btn pri" data-act="resetYes">Reset and start over</button><button class="btn ghost" data-act="mclose">Cancel</button></div>');break;
-    case 'resetYes':try{localStorage.removeItem(KEY3)}catch(err){}store=blankStore();pickDesig=0;save();closeModal();cleanupRuns();go('hub');break;
+    case 'resetYes':try{localStorage.removeItem(KEY3)}catch(err){}store=blankStore();pickDesig=0;save();closeModal();cleanupRuns();/* v1.1.1: run the same set-up as a fresh page load, then reload so nothing from the old session is left in memory */try{p5init();v3init()}catch(err){}go('hub');try{location.reload()}catch(err){}break;
     case 'look':{store.look[b.dataset.k]=b.dataset.v;const nm=$('#cs')?$('#cs').value:'';renderOnboard();if($('#cs'))$('#cs').value=nm;SFX.click();break}
     case 'pickDesig':{pickDesig=i;const nm=$('#cs')?$('#cs').value:'';renderOnboard();if($('#cs'))$('#cs').value=nm;SFX.click();break}
     case 'skipStart':{const v=($('#cs')&&$('#cs').value.trim())||'Engineer';store.name=v.slice(0,16);store.started=true;store.desig=0;store.sinceDesig=0;save();go('hub');setTimeout(()=>talk('priya'),300);break}
